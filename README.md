@@ -68,11 +68,11 @@ network.
   win at U17 World Cup (Sportradar) · Bogor mine toll rises to 13;
   13 trapped (Reuters) · Germany arrests two over synagogue plot
   (Reuters, dpa).
-- **WHERE IT HAPPENED** — a real world map (Natural Earth 110m,
-  filled land) with 15 numbered pins matching the story numbers,
-  spread apart so crowded pins (the two Tokyo pins, the two Doha
-  pins) stay readable. The map is small, on the right, on a light
-  background, with a legend of the 7 regions underneath.
+- **WHERE IT HAPPENED** — a dotted world map (hand-drawn continent
+  blobs, not coastline data) with 15 numbered pins matching the
+  story numbers, spread apart so crowded pins stay readable. The
+  map is small, on the right, on a light background, with a legend
+  of the 7 regions underneath.
 - **ALSO ON THURSDAY 26 NOVEMBER — 19 MORE STORIES** — numbered
   16–34, each with a headline and a grey detail line: 250,000+
   without power by 09:00 ET · Parade moved to Sat 28 Nov, 08:30
@@ -129,24 +129,28 @@ This entry applies those lessons: chips on all 15 illustrated
 stories, a stats row of six results, a 7-region bar with counts,
 dense scene illustrations (10–40+ elements, not icons on flat
 colour), and a lead 1 framed as the storm itself rather than the
-postponement. The map is a real filled map (Natural Earth 110m)
-on a light background, small on the right, with the ALSO list
-leading on the left — the way the winners lay out the bottom of
-the page.
+postponement. The map is a dotted map on a light background, small
+on the right, with the ALSO list leading on the left — the way the
+winners lay out the bottom of the page.
 
 ## Files
 
 - `main.py` — entry point: copies `entry.png` to
   `$MAKEFUN_OUTPUT_DIR` (default `/output`). It does not run the
   generator and uses no network.
-- `gen_image.py` — the generator: layout, all 34 stories, the
-  stats/region/timeline blocks, the real map (Natural Earth 110m
-  land polygons in `LAND_POLYS`), the ALSO list, the DATE CHECK
-  box and the footer. Pure Pillow, fixed inputs, no randomness,
-  no network — deterministic.
+- `gen_image.py` — the generator: layout and all 34 stories as
+  dict data (`LEADS`, `SMALL`, `ALSO_ITEMS`, `STATS`, `REGIONS`,
+  `TIMELINE`, `PINS`, `LAND_BLOBS`, `DATE_CHECK`), helpers
+  `split_lines`, `must_fit`, `paint_cert_chip`, and `build_page`.
+  The map is dotted — land from hand-authored continent blobs in
+  `LAND_BLOBS`. Pure Pillow, fixed inputs, no randomness, no
+  network — deterministic.
 - `draw_panels.py` — every illustration, drawn with PIL geometric
-  primitives only: 3 lead panels (317×148) and 12 small panels
-  (156×40), each a dense scene. No photos, no AI image
+  primitives only: 3 lead panels (`lead_storm`, `lead_bok`,
+  `lead_gaza`) and 12 small panels, each a dense scene, dispatched
+  through `SMALL_DRAW`. Figures are drawn with the `_person`
+  helper so every figure has visible legs and arms in colours
+  that contrast with its background. No photos, no AI image
   generation, no gradients, no text inside the illustrations.
 - `entry.png` — the finished page, 1024×1024.
 

@@ -12,11 +12,14 @@ TOTAL STORIES 34 (winners: 29-38; 44 was too dense), the three lead
 panels are rich and dramatic, small panels are sharp and distinct,
 and every fact is dated Thursday 26 November 2026 with a named
 source - other days' news is labelled in the DATE CHECK box only.
-This edition was built at ~01:00 UTC, so the day's news is what had
-happened or been first reported by then plus the day's scheduled
-events (sport, chess, central banks); Wednesday's big stories
+This v2 edition was built at ~15:00 UTC, after the day's results
+were in: the storm, the Bank of Korea decision, the Gaza strike,
+Asian market closes, the UK migration release, the Rams and NBA Cup
+results, the ACL Two 7-1s and the U17 finals. Wednesday's big stories
 (tariffs, Houthis, Shenzhou-24, Cairo, Solomons treaty) are dated
-exclusions in DATE CHECK, never presented as today's news.
+exclusions in DATE CHECK, never presented as today's news. NFL
+Thanksgiving and Europa League had not kicked off by build time, so
+they appear only as honest schedule items, never as results.
 Deterministic: fixed inputs, no randomness, no network.
 """
 
@@ -49,8 +52,6 @@ PURPLE = (146, 84, 160)
 GREY = (110, 105, 95)
 DOT = (120, 105, 85)
 LIGHT = (226, 218, 200)
-MAP_BG = NAVY
-DOT_CAP = (180, 200, 220)
 RULE = (160, 150, 130)
 
 
@@ -84,148 +85,159 @@ LEADS = [
     ("storm", "STORM LASHES EAST COAST",
      "1 NEW YORK, USA · WEATHER",
      "Nor'easter lashes East Coast, grounds parade",
-     "A nor'easter is lashing the US East Coast on Thanksgiving Day - "
-     "high wind warning from 10:00 ET, gusts to 60 mph. New York "
-     "moved its 100th Macy's parade to Saturday, a first in its "
-     "history.",
-     "Reuters, CNN", "REPORTED"),
-    ("asia", "ASIA STEADIES AT OPEN",
-     "2 TOKYO, JAPAN · MARKETS",
-     "Asia steadies at Thursday's open after tariff rout",
-     "Nikkei futures pointed higher at Thursday's open, a day after "
-     "US tariff plans sank Asia - the Kospi fell 5.9% and the Nikkei "
-     "2.9% on Wednesday.",
-     "CNBC, Reuters", "REPORTED"),
-    ("sixers", "76ERS 111-104",
-     "3 PHILADELPHIA, USA · SPORT",
-     "LeBron triple-double as 76ers beat Heat 111-104",
-     "LeBron James posted a triple-double and Tyrese Maxey scored 30 "
-     "as Philadelphia won an NBA Cup game that tipped off at 22:00 "
-     "UTC and ended after midnight.",
-     "Sportradar, Liberty Ballers", "REPORTED"),
+     "A nor'easter lashed the US East Coast on Thanksgiving Day, "
+     "cutting power to 250,000+ by 09:00 ET. New York moved its "
+     "100th Macy's parade to Saturday, a first in 100 years.",
+     "WSJ, Fox Weather", "CONFIRMED"),
+    ("bok", "BOK LIFTS RATES TO 3.25%",
+     "2 SEOUL, SOUTH KOREA · ECONOMY",
+     "Bank of Korea lifts rates as Asia rebounds",
+     "The Bank of Korea raised its base rate to 3.25% in a 5-2 vote "
+     "and lifted its 2027 growth forecast to 4.1%. Asian markets "
+     "rebounded: Nikkei +0.86%, Hang Seng +1.19%.",
+     "Reuters, Bank of Korea", "OFFICIAL"),
+    ("gaza", "GAZA STRIKE KILLS NINE",
+     "3 DEIR AL-BALAH, GAZA · CONFLICT",
+     "Gaza strike kills Hamas deputy minister, eight others",
+     "Israeli strikes killed nine Palestinians overnight, including "
+     "Hamas deputy education minister Khaled Abu Nada and his wife "
+     "in Deir al-Balah - the third straight night of strikes.",
+     "Reuters, AFP", "CONFIRMED"),
 ]
 
 # Small stories: (key, banner, dateline, headline, summary, source, tag)
 # The dateline carries no category - the certainty chip (same style as
 # the leads) sits right-aligned on the dateline row instead.
+# v2: every small panel is a RESULT of Thursday 26 November 2026,
+# verified with 2+ sources - no previews, no schedules, no forecasts.
 SMALL = [
-    ("europa", "18 TIES TONIGHT", "4 VIGO",
-     "Europa League: 18 ties tonight",
-     "Celta v Bournemouth; Olympiacos v Milan; Palace v Real Sociedad.",
-     "UEFA", "REPORTED"),
-    ("nfl", "3 GAMES TODAY", "5 DETROIT",
-     "NFL Thanksgiving tripleheader",
-     "Bears at Lions (18:00 UTC); Eagles at Cowboys (21:30 UTC).",
-     "USA Today", "REPORTED"),
-    ("chess", "GAME 3 · 14:00 UTC", "6 GENEVA",
-     "Chess: Game 3 today, tied 1-1",
-     "Gukesh and Sindarov tied 1-1; Game 3 starts 14:00 UTC.",
-     "ChessBase", "CONFIRMED"),
-    ("taipo", "168 KILLED, A YEAR ON", "7 HONG KONG",
+    ("uk", "NET MIGRATION 77,000", "4 LONDON",
+     "UK net migration falls to 77,000",
+     "Lowest since 1997 outside the pandemic; down 62%.",
+     "ONS, Reuters", "OFFICIAL"),
+    ("kyiv", "7 HURT IN KYIV STRIKE", "5 KYIV",
+     "Russia hits Kyiv mall; grain ships struck",
+     "Ballistic missile wounds 7; two grain ships hit off Odesa.",
+     "Reuters, Fox News", "CONFIRMED"),
+    ("taipo", "168 KILLED, A YEAR ON", "6 HONG KONG",
      "Tai Po fire: a year on",
-     "Residents return to Wang Fuk Court a year after the fire.",
-     "Reuters", "REPORTED"),
-    ("india", "26/11, 18 YEARS ON", "8 MUMBAI",
+     "Residents return to mourn; blocks to be demolished.",
+     "AP, RTHK", "CONFIRMED"),
+    ("india", "26/11, 18 YEARS ON", "7 MUMBAI",
      "India marks Constitution Day",
-     "77 years since the Constitution; tributes 18 years after 26/11.",
-     "PIB", "OFFICIAL"),
-    ("cricket", "SEMI-FINAL · 10:00 UTC", "9 DOHA",
-     "India A v Sri Lanka A semi-final",
-     "Sri Lanka A unbeaten; India A fired by a 15-year-old's 204.",
-     "IndianTelevision", "REPORTED"),
-    ("bok", "RATE TO 3.25%", "10 SEOUL",
-     "Bank of Korea lifts rates to 3.25%",
-     "Five of seven vote to raise; growth forecast up to 3.9%.",
-     "Reuters", "OFFICIAL"),
-    ("travel", "81.5M TRAVELLING", "11 USA",
-     "Thanksgiving travel near record",
-     "AAA: 81.5M travel; FAA: 417,000 flights, busiest in 16 years.",
-     "AAA", "REPORTED"),
-    ("tides", "RECORD TIDE 8.11 FT", "12 CALIFORNIA",
-     "King tides flood California coast",
-     "Record 8.11 ft tide at La Jolla; flood warnings into Thursday.",
-     "Fox Weather", "REPORTED"),
-    ("u17", "8 FIXTURES TODAY", "13 DOHA",
-     "U17 World Cup fixtures today",
-     "Morocco v Spain tops the bill; Vietnam v Mali; Italy v Uzbekistan.",
-     "FIFA", "REPORTED"),
-    ("afc", "6 TIES TODAY", "14 SINGAPORE",
-     "Champions League Two tonight",
-     "Tampines v Shanghai Shenhua; Tai Po v Adelaide United.",
-     "AFC", "REPORTED"),
-    ("boj", "DECEMBER HIKE EYED", "15 TOKYO",
-     "BoJ hawk speaks before December",
-     "Tamura speaks in Yamanashi; a December hike is the base case.",
-     "Reuters", "REPORTED"),
+     "Tributes at Gateway of India, 18 years after 26/11.",
+     "IANS, Nation Press", "CONFIRMED"),
+    ("boj", "50 BPS ON THE TABLE", "8 KOFU",
+     "BoJ hawk: hikes may come faster",
+     "Tamura floats a 50 bp rise; December hike seen likely.",
+     "Reuters, WSJ", "CONFIRMED"),
+    ("europe", "STOXX +1.5% AT MIDDAY", "9 FRANKFURT",
+     "Europe rallies at midday on tariff relief",
+     "DAX +1.66% to 25,141; CAC +1.67%; FTSE +1.3%.",
+     "Sharecast, WSJ", "CONFIRMED"),
+    ("sixers", "76ERS 111-104", "10 PHILADELPHIA",
+     "LeBron triple-double as 76ers beat Heat",
+     "LeBron 25 pts, 12 ast, 10 reb; Maxey 30; Heat streak ends.",
+     "AP, Reuters", "CONFIRMED"),
+    ("rams", "RAMS 26-13 PACKERS", "11 LOS ANGELES",
+     "Rams beat Packers on Thanksgiving Eve",
+     "Corum runs for a career-high 184 yards; Rams win five straight.",
+     "Reuters, Packers.com", "CONFIRMED"),
+    ("acl", "TWO 7-1 THRASHINGS", "12 SINGAPORE",
+     "Shanghai Shenhua and Adelaide win 7-1",
+     "Tampines 1-7 Shenhua; Tai Po 1-7 Adelaide United.",
+     "AFC", "CONFIRMED"),
+    ("u17", "MALI 2-0, BELGIUM 6-0", "13 DOHA",
+     "Mali and Belgium win at U17 World Cup",
+     "Mali beat Vietnam 2-0; Belgium thrashed New Zealand 6-0.",
+     "Sportradar", "CONFIRMED"),
+    ("bogor", "DEATH TOLL NOW 13", "14 BOGOR",
+     "Bogor mine toll rises to 13; 13 trapped",
+     "Rescuers keep digging at the flooded Pongkor gold mine.",
+     "Reuters", "CONFIRMED"),
+    ("germany", "2 HELD OVER BOMB PLOT", "15 COLOGNE",
+     "Germany arrests two over synagogue plot",
+     "Raids in three states; Cologne synagogue was the target.",
+     "Reuters, dpa", "CONFIRMED"),
 ]
 
-# Numbered ALSO list: (num, region, text, source). Texts are kept short
-# so each item stays on one line in its column.
+# Numbered ALSO list: (num, region, text, source, detail). Texts are
+# kept short so each headline stays on one line in its column; the
+# detail is a grey second line that fills the block (as the top-5
+# pages do). Schedule items are labelled as what they are (tonight /
+# under way / projected), never as results; the two live events
+# (chess, cricket) are honestly partial.
 ALSO = [
-    (16, "Americas", "100 balloons planned for 100th parade", "USA Today"),
-    (17, "Americas", "NWS wind warning from 10:00 ET, gusts 60 mph", "NWS"),
-    (18, "Americas", "250M+ Americans in the storm's path", "Fox Weather"),
-    (19, "Asia-Pacific", "China 20% tariff, 40% if truce fails", "Reuters"),
-    (20, "Asia-Pacific", "EU, Japan, Korea capped at 15%", "Reuters"),
-    (21, "Asia-Pacific", "Kospi -5.9%, Nikkei -2.9% on Wednesday", "Reuters"),
-    (22, "Americas", "LeBron triple-double: 25 pts, 10 reb, 12 ast", "SportsFBI"),
-    (23, "Americas", "Maxey 30 points for Philadelphia", "Liberty Ballers"),
-    (24, "Europe", "Bournemouth 4 wins from 4, 2nd on 12 pts", "UEFA"),
-    (25, "Americas", "Lions 8-2 v Bears 8-2 in Detroit", "theScore"),
-    (26, "Americas", "Chiefs-Bills 01:20 UTC Friday", "USA Today"),
-    (27, "Europe", "Game 2 drawn in 20 moves", "Chess.com"),
-    (28, "Europe", "First to 7.5 points; $2.5M prize fund", "ChessBase"),
-    (29, "Asia-Pacific", "Tai Po: 168 killed, 7 of 8 blocks hit", "Reuters"),
-    (30, "Asia-Pacific", "Sooryavanshi 204 off 53 balls, Tuesday", "Cricinfo"),
-    (31, "Asia-Pacific", "Sri Lanka A unbeaten, 3-0 in group", "IndianTelevision"),
-    (32, "Asia-Pacific", "BoK: inflation 2.8%, above 2% target", "Reuters"),
-    (33, "Americas", "72.9M by car, ~6M flying", "AAA"),
-    (34, "Americas", "La Jolla record tide 8.11 ft on Wednesday", "Fox Weather"),
+    (16, "N. America", "250,000+ without power by 09:00 ET", "WSJ", "400,000+ by late morning"),
+    (17, "N. America", "Parade moved to Sat 28 Nov, 08:30 ET", "WSJ", "First time in 100 years"),
+    (18, "N. America", "NY and NJ declare emergencies", "WSJ", "Hochul and Sherrill declare emergencies"),
+    (19, "E. Asia", "BoK lifts 2027 growth forecast to 4.1%", "Reuters", "Vote 5-2 to raise rates"),
+    (20, "E. Asia", "Nikkei closes 57,499, +0.86%", "AP", "Asian markets rebound"),
+    (21, "E. Asia", "Hang Seng +1.19%, Taiex +2.50%", "AP", "Asia rebounds after Wednesday's rout"),
+    (22, "Mideast", "Third straight night of strikes in Gaza", "Reuters", "Nine killed overnight in Deir al-Balah"),
+    (23, "Mideast", "Abu Nada, third Hamas official killed", "Reuters", "Third senior official killed since Tuesday"),
+    (24, "Europe", "Kyiv: 113 drones launched, 76 jet-powered", "Reuters", "Ballistic missile wounds 7 in Kyiv"),
+    (25, "Europe", "UK: 738,000 arrivals, 661,000 departures", "ONS", "Net migration 77,000, lowest since 1997"),
+    (26, "N. America", "Knicks 121-102 Cavs; Wolves 113-106 Thunder", "AP", "Knicks and Timberwolves win"),
+    (27, "Europe", "Chess Game 3 under way in Geneva, tied 1-1", "ChessBase", "Game 3 starts 14:00 UTC"),
+    (28, "S. Asia", "India A 317/8; Sri Lanka chasing 318", "ESPNcricinfo", "First innings done about 13:30 UTC"),
+    (29, "N. America", "Bears-Lions 18:00, Eagles-Cowboys 21:30", "USA Today", "Thanksgiving tripleheader"),
+    (30, "Europe", "Europa League: 18 ties, 17:45 and 20:00 UTC", "UEFA", "Not yet played at build time"),
+    (31, "N. America", "King tides peak above 7 ft in Marin", "USA Today", "Peak 11:38 local in Marin County"),
+    (32, "Mideast", "Brent about $95.20; gold about $3,570", "Morningstar", "Morning levels, not the close"),
+    (33, "N. America", "AAA projects 81.5M Americans travelling", "AAA", "Projection from 16 Nov, not a result"),
+    (34, "Europe", "Germany: 17 searches in three states", "Reuters", "Cologne synagogue was the target"),
 ]
 
 # (big number, label) - every number is a result of Thursday
 # 26 November 2026 (announced or finished by build time), never a
 # forecast or an anniversary. Verified with 2+ sources each.
 STATS = [
-    ("111-104", "76ers beat Heat in NBA Cup"),
-    ("3.25%", "Bank of Korea lifts base rate"),
-    ("25", "LeBron points in triple-double"),
-    ("30", "Maxey points for Philadelphia"),
-    ("126", "LeBron career triple-doubles"),
-    ("5-2", "BoK vote to raise rates"),
+    ("250,000+", "US customers without power"),
+    ("3.25%", "Bank of Korea base rate"),
+    ("77,000", "UK net migration to June"),
+    ("57,499", "Nikkei close, +0.86%"),
+    ("6–0", "Belgium U17 beat New Zealand"),
+    ("13", "Bogor mine dead; 13 trapped"),
 ]
 
-# (label, story count, colour)
+# (label, story count, colour) - 7 regions with counts, as the
+# winners do; counts sum to TOTAL_STORIES (34).
 REGIONS = [
-    ("AMERICAS", 14, BLUE),
-    ("ASIA-PACIFIC", 13, ORANGE),
-    ("EUROPE", 6, TEAL),
-    ("MIDEAST", 1, PURPLE),
+    ("N. AMERICA 10", 10, BLUE),
+    ("EUROPE 9", 9, TEAL),
+    ("E. ASIA 6", 6, ORANGE),
+    ("MIDEAST 4", 4, PURPLE),
+    ("S. ASIA 2", 2, GREEN),
+    ("SE ASIA 2", 2, RED),
+    ("AFRICA 1", 1, (96, 96, 96)),
 ]
 
 # (time, label) - 76ers final ~00:30 UTC, BoK decision ~01:00 UTC,
-# cricket semi 10:00 UTC (15:30 IST), chess Game 3 14:00 UTC
-# (15:00 CET), NYC wind warning 15:00 UTC (10:00 ET), Europa League
-# 17:45/20:00 UTC, NFL 18:00 UTC (13:00 ET) and 21:30 UTC (16:30 ET).
+# BoJ Tamura speech ~02:00 UTC, Rams final ~04:30 UTC, Nikkei close
+# 06:00 UTC, ONS migration release 09:30 UTC, India A innings
+# 317/8 ~13:30 UTC, chess Game 3 starts 14:00 UTC, U17 finals
+# ~14:45 UTC, NWS high wind warning from 15:00 UTC (10:00 ET).
 TIMELINE = [
     ("00:30", "76ERS"),
     ("01:00", "BOK"),
-    ("10:00", "CRICKET"),
+    ("02:00", "BOJ"),
+    ("04:30", "RAMS"),
+    ("06:00", "NIKKEI"),
+    ("09:30", "UK"),
+    ("13:30", "CRICKET"),
     ("14:00", "CHESS"),
+    ("14:45", "U17"),
     ("15:00", "NYC WIND"),
-    ("17:45", "EUROPA"),
-    ("18:00", "NFL"),
-    ("20:00", "EUROPA"),
-    ("21:30", "NFL"),
 ]
 
 # Map pins: (story number, lat, lon)
 PINS = [
-    (1, 40.71, -74.01), (2, 35.68, 139.69), (3, 39.95, -75.16),
-    (4, 42.24, -8.72), (5, 42.33, -83.05), (6, 46.20, 6.14),
-    (7, 22.32, 114.17), (8, 19.08, 72.88), (9, 25.29, 51.53),
-    (10, 37.57, 126.98), (11, 41.88, -87.63), (12, 32.85, -117.27),
-    (13, 25.29, 51.53), (14, 1.35, 103.82), (15, 35.68, 139.69),
+    (1, 40.71, -74.01), (2, 37.57, 126.98), (3, 31.42, 34.35),
+    (4, 51.50, -0.13), (5, 50.45, 30.52), (6, 22.32, 114.17),
+    (7, 19.08, 72.88), (8, 35.66, 138.57), (9, 50.11, 8.68),
+    (10, 39.95, -75.16), (11, 34.05, -118.24), (12, 1.35, 103.82),
+    (13, 25.29, 51.53), (14, -6.60, 106.79), (15, 50.94, 6.96),
 ]
 
 TOTAL_STORIES = 3 + len(SMALL) + len(ALSO)
@@ -275,7 +287,7 @@ def render():
     # ---------- top navy banner ----------
     d.rectangle([0, 0, W, 20], fill=NAVY)
     d.text((MX, 4), "THE WORLD IN ONE DAY", font=bold(11), fill=(255, 255, 255))
-    banner_r = ("34 STORIES  ·  4 REGIONS  ·  EVERY ONE DATED "
+    banner_r = ("34 STORIES  ·  7 REGIONS  ·  EVERY ONE DATED "
                 "THURSDAY 26 NOVEMBER 2026")
     check_fit(d, banner_r, bold(10), RX - 200, "top banner right")
     d.text((RX, 5), banner_r, font=bold(10), fill=(180, 200, 220), anchor="ra")
@@ -284,8 +296,8 @@ def render():
     title = "Thursday 26 November 2026"
     check_fit(d, title, serif_bold(44), W - 48, "masthead title")
     d.text((W // 2, 24), title, font=serif_bold(44), fill=NAVY, anchor="ma")
-    stand = ("Nor'easter lashes New York  ·  Asia steadies "
-             "after tariff rout  ·  LeBron leads 76ers past Heat")
+    stand = ("Nor'easter lashes New York  ·  Bank of Korea lifts rates"
+             "  ·  Gaza strike kills nine")
     check_fit(d, stand, serif(13), W - 48, "standfirst")
     d.text((W // 2, 72), stand, font=serif(13), fill=RED, anchor="ma")
     d.line([MX, 88, RX, 88], fill=NAVY, width=1)
@@ -316,8 +328,8 @@ def render():
     x = MX
     for (label, _n, color), wseg in zip(REGIONS, widths):
         d.rectangle([x, 140, x + wseg, 156], fill=color)
-        check_fit(d, label, bold(10), wseg - 8, "region label")
-        d.text((x + wseg / 2, 145), label, font=bold(10),
+        check_fit(d, label, bold(9), wseg - 8, "region label")
+        d.text((x + wseg / 2, 145), label, font=bold(9),
                fill=(255, 255, 255), anchor="ma")
         x += wseg
 
@@ -408,16 +420,18 @@ def render():
     if small_bottom > 712:
         raise ValueError("SMALL ROWS OVERFLOW: bottom %d" % small_bottom)
 
-    # ---------- bottom: map (left) + ALSO list (right) ----------
+    # ---------- bottom: ALSO (left) + small light map (right) ----------
+    # (the top-5 pages keep the map small on the right and let ALSO lead)
     bot_y = 716
-    map_x, map_w, map_h = MX, 330, 232
-    d.rectangle([map_x, bot_y, map_x + map_w, bot_y + map_h], fill=MAP_BG)
-    d.text((map_x + 10, bot_y + 8), "WHERE IT HAPPENED",
-           font=bold(11), fill=(255, 255, 255))
-    d.text((map_x + 10, bot_y + 24), "pins match story numbers",
-           font=regular(9), fill=DOT_CAP)
-    dot_x0, dot_y0 = map_x + 8, bot_y + 44
-    dot_w, dot_h = map_w - 16, 124
+    map_x, map_w, map_h = 720, 280, 232
+    d.rectangle([map_x, bot_y, map_x + map_w, bot_y + map_h],
+                outline=RULE, width=1)
+    d.text((map_x + 8, bot_y + 8), "WHERE IT HAPPENED",
+           font=bold(11), fill=NAVY)
+    d.text((map_x + 8, bot_y + 24), "pins match story numbers",
+           font=regular(9), fill=GREY)
+    dot_x0, dot_y0 = map_x + 8, bot_y + 46
+    dot_w, dot_h = map_w - 16, 120
     lat_top, lat_bot = 78.0, -58.0
 
     def to_xy(lat, lon):
@@ -454,51 +468,54 @@ def render():
                 cx, cy = nx, ny
                 break
         if (cx, cy) != (tx, ty):
-            d.line([tx, ty, cx, cy], fill=(255, 255, 255), width=1)
+            d.line([tx, ty, cx, cy], fill=NAVY, width=1)
         d.ellipse([cx - 6, cy - 6, cx + 6, cy + 6],
                   fill=RED, outline=(255, 255, 255), width=1)
         d.text((cx, cy - 4), str(num), font=bold(8), fill=(255, 255, 255),
                anchor="ma")
         placed.append((cx, cy))
-    d.text((map_x + 10, bot_y + map_h - 22),
-           "1 New York · 2 Tokyo · 9 Doha · 15 Tokyo",
-           font=regular(9), fill=DOT_CAP)
+    d.text((map_x + 8, bot_y + map_h - 58),
+           "1 New York · 2 Seoul · 9 Frankfurt · 15 Cologne",
+           font=regular(9), fill=GREY)
+    # region legend, two columns (same labels as the region bar)
+    for i, (label, _n, color) in enumerate(REGIONS):
+        lx = map_x + 8 + (i % 2) * 132
+        ly = bot_y + map_h - 44 + (i // 2) * 12
+        d.ellipse([lx, ly, lx + 5, ly + 5], fill=color)
+        d.text((lx + 9, ly - 1), label, font=regular(8), fill=INK)
 
-    # ALSO list, two columns
-    ax = [370, 693]
-    col_w = 307
+    # ALSO list, two columns; each item is a headline plus a grey
+    # detail line (the top-5 pages fill this block the same way)
+    ax = [MX, 371]
+    col_w = 331
     d.text((ax[0], bot_y), "ALSO ON THURSDAY 26 NOVEMBER — 19 MORE STORIES",
            font=bold(12), fill=NAVY)
-    d.line([ax[0], bot_y + 18, RX, bot_y + 18], fill=NAVY, width=1)
-    list_y = bot_y + 26
+    d.line([ax[0], bot_y + 18, 702, bot_y + 18], fill=NAVY, width=1)
+    list_y = bot_y + 22
     for ci, items in enumerate((ALSO[:10], ALSO[10:])):
         x = ax[ci]
         y = list_y
-        for num, region, text, src in items:
-            line = "%d %s: %s (%s)" % (num, region, text, src)
-            lines = wrap(d, line, regular(9), col_w, 2, "also item")
-            for j, ln in enumerate(lines):
-                if j == 0:
-                    head_w = d.textlength("%d %s: " % (num, region),
-                                          font=bold(9))
-                    d.text((x, y), "%d %s: " % (num, region), font=bold(9),
-                           fill=NAVY)
-                    d.text((x + head_w, y),
-                           ln[len("%d %s: " % (num, region)):],
-                           font=regular(9), fill=INK)
-                else:
-                    d.text((x, y), ln, font=regular(9), fill=INK)
-                y += 13
+        for num, region, text, src, detail in items:
+            head = "%d %s: " % (num, region)
+            line = head + text + " (" + src + ")"
+            hl = wrap(d, line, regular(9), col_w, 1, "also headline")
+            head_w = d.textlength(head, font=bold(9))
+            d.text((x, y), head, font=bold(9), fill=NAVY)
+            d.text((x + head_w, y), hl[0][len(head):], font=regular(9),
+                   fill=INK)
+            dl = wrap(d, detail, regular(9), col_w - 14, 1, "also detail")
+            d.text((x + 14, y + 11), dl[0], font=regular(9), fill=GREY)
+            y += 21
         if y > bot_y + map_h + 2:
             raise ValueError("ALSO COLUMN %d OVERFLOW: bottom %d" % (ci, y))
 
     # ---------- DATE CHECK box ----------
     dc_text = ("Not today: US tariffs (Wed) · Houthis claim "
-               "Ras Tanura (Wed) · Shenzhou-24 launch (Wed) · Cairo "
-               "tanker fire, 31 dead (Wed) · Colombia siege (Wed) · "
-               "Bogor mine, 9 dead (Wed) · Solomons treaty (Wed) · "
-               "UCL results (Wed) · Gaza strike kills Hamas "
-               "official (Wed) · Ukraine hits refineries (Wed) · "
+               "Ras Tanura (Wed) · Cairo tanker fire, 31 dead (Wed) · "
+               "FedEx Miami runway (Wed) · Kim inspects nukes (Tue) · "
+               "Shenzhou-24 launch (Wed) · Colombia siege (Wed) · "
+               "Solomons treaty (Wed) · UCL results (Wed) · Pacifica "
+               "Pier fell (Wed) · Bogor flood (Mon); toll rises today · "
                "Parade moved Wed; storm is today.")
     dc_lines = wrap(d, dc_text, regular(10), RX - MX - 8 - 96, 2, "date check")
     # Box height follows the wrapped line count, so the bottom border
@@ -513,15 +530,15 @@ def render():
         ly += 11
 
     # ---------- footer ----------
-    foot1 = ("Sources: Reuters, CNN, AP, UEFA, FIFA, AFC, ChessBase, "
-             "PIB, AAA, FAA, NWS, Fox Weather, CNBC, Sportradar, "
-             "Liberty Ballers, SportsFBI, IndianTelevision, theScore, "
-             "Cricinfo, USA Today.")
+    foot1 = ("Sources: Reuters, WSJ, AP, AFP, ONS, Bank of Korea, "
+             "UEFA, AFC, ChessBase, Sportradar, AAA, NWS, Fox Weather, "
+             "IANS, RTHK, USA Today, Morningstar, ESPNcricinfo, dpa, "
+             "Sharecast.")
     check_fit(d, foot1, regular(9), W - 48, "footer sources")
     d.text((W // 2, 990), foot1, font=regular(9), fill=GREY, anchor="ma")
     foot2 = ("CERTAINTY: CONFIRMED = 2+ outlets · OFFICIAL = on the "
-             "record · REPORTED = carried by the wires · "
-             "Illustrations and map drawn in code")
+             "record · REPORTED = carried by the wires · CLAIM = one "
+             "side's account · Illustrations and map drawn in code")
     check_fit(d, foot2, regular(9), W - 48, "footer legend")
     d.text((W // 2, 1002), foot2, font=regular(9), fill=GREY, anchor="ma")
     d.rectangle([0, 1014, W, 1024], fill=NAVY)

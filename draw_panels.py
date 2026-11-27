@@ -1,4 +1,4 @@
-"""Code-drawn flat-vector illustrations for the 26 Nov 2026 front page.
+"""Code-drawn flat-vector illustrations for the 26 Nov 2026 front page (v2).
 
 Every panel is drawn with PIL primitives only (rectangles, ellipses,
 polygons, lines) - no photos, no AI image generation, no gradients,
@@ -6,14 +6,17 @@ no text inside the illustrations. Deterministic: fixed coordinates,
 no randomness, no network. Palette matches the page: cream paper,
 navy, red, gold, teal, orange, blue, green.
 
-Lead panels are 317x148; small-story panels are 156x40 (wide, short
-bands - each scene is one bold symbol on a flat background).
+v2 lesson from the top 1-5 study (STUDY-DETAIL-26NOV.md):
+illustrations are DENSE SCENES (10-40+ elements), not single icons on
+flat colour. Each lead is a full scene - a storm-lashed skyline with
+a grounded balloon, five handlers, bent trees and lamps; a central
+bank with a tower, rising bars, coins and traders; a dusk Gaza street
+with smoke, an ambulance and rescue workers. Each small panel is a
+mini-scene with buildings, people, vehicles and weather, not one
+symbol on a flat background.
 
-Lead lesson from 24 Nov v3: the three lead panels carry the page, so
-they are drawn big, dense and dramatic - a storm-lashed New York
-skyline with a grounded parade balloon, a Tokyo market scene with a
-tower and rising bars, and a basketball dunk scene. No small,
-diagram-like subjects.
+Lead panels are 317x148; small-story panels are 156x40 (wide, short
+bands - each scene is a small crowded scene, not one bold symbol).
 """
 
 import math
@@ -83,7 +86,8 @@ def _ball(d, cx, cy, r):
 # ------------------------------------------------------------------ leads
 def lead_storm():
     """Thanksgiving nor'easter over New York: storm clouds, rain, a
-    lit skyline and a big grounded parade balloon (317x148)."""
+    lit skyline, bent trees, lamps, and a big grounded parade balloon
+    held down by five handlers (317x148)."""
     img = Image.new("RGB", (317, 148), SKY)
     d = ImageDraw.Draw(img)
     # storm clouds, dark grey, top
@@ -92,7 +96,8 @@ def lead_storm():
         d.ellipse([ex - er, ey - er, ex + er, ey + er], fill=(52, 62, 80))
     # diagonal rain streaks
     for (rx, ry) in [(20, 30), (60, 44), (110, 30), (160, 48), (210, 34),
-                     (260, 46), (300, 30), (40, 70), (140, 66), (240, 70)]:
+                     (260, 46), (300, 30), (40, 70), (140, 66), (240, 70),
+                     (90, 84), (180, 88), (280, 82)]:
         d.line([(rx, ry), (rx - 6, ry + 14)], fill=(170, 190, 215), width=2)
     # skyline, back row, dark
     for (bx, bw, bh) in [(0, 34, 62), (38, 26, 78), (150, 30, 70),
@@ -112,8 +117,32 @@ def lead_storm():
             for wx in (bx + 5, bx + 15):
                 if wx + 4 <= bx + bw - 3:
                     d.rectangle([wx, wy, wx + 4, wy + 5], fill=PALE)
+    # nearer front-row blocks, mid-tone, with windows
+    for (bx, bw, bh) in [(58, 22, 44), (152, 20, 36), (300, 17, 40)]:
+        d.rectangle([bx, 148 - bh, bx + bw, 148], fill=(24, 38, 66))
+        for wy in (148 - bh + 8, 148 - bh + 20):
+            for wx in (bx + 4, bx + 12):
+                if wx + 4 <= bx + bw - 3:
+                    d.rectangle([wx, wy, wx + 4, wy + 5], fill=PALE)
+    # wind-bent trees
+    d.line([(14, 148), (8, 124)], fill=BROWN, width=3)
+    d.ellipse([0, 112, 16, 126], fill=GREEN_D)
+    d.ellipse([8, 106, 24, 120], fill=GREEN)
+    d.line([(178, 148), (184, 126)], fill=BROWN, width=3)
+    d.ellipse([174, 114, 190, 128], fill=GREEN_D)
+    d.ellipse([182, 108, 198, 122], fill=GREEN)
+    # leaves blown through the air
+    for (lx, ly, c) in [(30, 60, GOLD), (70, 90, ORANGE), (120, 50, GOLD),
+                        (170, 70, ORANGE), (200, 40, GOLD),
+                        (250, 100, ORANGE), (290, 60, GOLD),
+                        (90, 110, ORANGE)]:
+        d.line([(lx, ly), (lx + 4, ly + 2)], fill=c, width=2)
+    # street lamps
+    for lx in (88, 158):
+        d.line([(lx, 112), (lx, 148)], fill=GREY, width=2)
+        d.ellipse([lx - 4, 106, lx + 4, 114], fill=GOLD)
     # grounded parade balloon: big cream sphere with red vertical
-    # stripes, netting lines and a tail ribbon, held down by ropes
+    # stripes, netting lines and a tail ribbon
     d.ellipse([196, 58, 292, 122], fill=CREAM, outline=NAVY, width=2)
     d.line([(228, 66), (228, 114)], fill=RED, width=3)
     d.line([(260, 66), (260, 114)], fill=RED, width=3)
@@ -121,194 +150,266 @@ def lead_storm():
     # netting lines over the balloon
     d.line([(196, 90), (292, 90)], fill=NAVY, width=1)
     d.line([(244, 58), (244, 122)], fill=NAVY, width=1)
-    # ropes down to handlers on the street
-    d.line([(210, 120), (196, 148)], fill=CREAM, width=2)
-    d.line([(244, 122), (244, 148)], fill=CREAM, width=2)
-    d.line([(280, 120), (292, 148)], fill=CREAM, width=2)
-    # street
+    # ropes down to five handlers on the street
+    for (rx0, ry0, rx1) in [(210, 120, 196), (228, 121, 222),
+                            (244, 122, 244), (260, 121, 268),
+                            (280, 120, 292)]:
+        d.line([(rx0, ry0), (rx1, 148)], fill=CREAM, width=2)
+    # street + puddles
     d.rectangle([0, 140, 317, 148], fill=DARK)
-    # three handlers holding ropes
-    for (fx, fy) in [(196, 146), (244, 147), (292, 146)]:
+    for (px0, py0, px1, py1) in [(30, 142, 70, 146), (120, 143, 160, 147),
+                                 (250, 142, 290, 146)]:
+        d.ellipse([px0, py0, px1, py1], fill=(70, 90, 120))
+    # five handlers holding ropes
+    for (fx, fy) in [(196, 146), (222, 147), (244, 147), (268, 146),
+                     (292, 146)]:
         d.ellipse([fx - 3, fy - 10, fx + 3, fy - 4], fill=CREAM)
         d.polygon([(fx - 4, fy - 4), (fx + 4, fy - 4),
                    (fx + 5, fy + 4), (fx - 5, fy + 4)], fill=CREAM)
     return img
 
 
-def lead_asia():
-    """Tokyo market morning: Tokyo Tower, rising gold bars and a big
-    up arrow under a dawn sky (317x148)."""
+def lead_bok():
+    """Bank of Korea + Asia rebound: Tokyo Tower, a central bank with
+    columns and flags, rising bars, a gold arrow, coins and two
+    traders under a dawn sky (317x148)."""
     img = Image.new("RGB", (317, 148), NAVY)
     d = ImageDraw.Draw(img)
-    # dawn sun + horizon bands
-    d.ellipse([238, 12, 276, 50], fill=GOLD)
-    d.rectangle([0, 104, 317, 118], fill=(30, 60, 110))
-    d.rectangle([0, 118, 317, 128], fill=GOLD_D)
-    d.rectangle([0, 128, 317, 148], fill=DARK)
-    # Tokyo Tower, left: orange lattice tower
-    d.polygon([(28, 128), (48, 20), (56, 20), (76, 128)], fill=ORANGE_R)
-    d.polygon([(36, 128), (52, 20), (56, 20), (68, 128)], fill=(150, 50, 20))
-    for y in (44, 66, 88, 108):
-        d.line([(30 + (128 - y) * 0.19, y), (74 - (128 - y) * 0.19, y)],
-               fill=CREAM, width=2)
-    d.rectangle([44, 20, 60, 30], fill=CREAM)
-    d.line([(52, 20), (52, 8)], fill=CREAM, width=2)
-    d.ellipse([49, 4, 55, 10], fill=RED)
-    # rising bar chart, centre-right
-    for (bx, bh, c) in [(104, 26, RED), (128, 40, NAVY),
-                        (152, 34, GOLD), (176, 56, GREEN),
-                        (200, 74, GOLD), (224, 92, GREEN)]:
-        d.rectangle([bx, 128 - bh, bx + 18, 128], fill=c,
-                    outline=CREAM, width=1)
-    # baseline
-    d.line([(96, 128), (252, 128)], fill=CREAM, width=2)
-    # big gold up arrow over the bars
-    _arrow(d, 252, 118, 300, 44, 6, GOLD)
-    # small stars
-    for (sx, sy, r) in [(120, 16, 2), (170, 30, 2), (210, 14, 2),
-                        (300, 90, 2), (90, 60, 2)]:
+    # dawn sun + stars
+    d.ellipse([140, 8, 166, 34], fill=GOLD)
+    for (sx, sy, r) in [(20, 16, 2), (70, 10, 2), (110, 30, 2),
+                        (200, 14, 2), (250, 44, 2), (300, 16, 2)]:
         _star(d, sx, sy, r, WHITE)
+    # background skyline, dark, with lit windows
+    for (bx, bw, bh) in [(0, 30, 52), (76, 22, 44), (216, 26, 48),
+                         (288, 29, 56)]:
+        d.rectangle([bx, 148 - bh, bx + bw, 148], fill=DARK)
+        for wy in (148 - bh + 8, 148 - bh + 20, 148 - bh + 32):
+            for wx in (bx + 5, bx + 14):
+                if wx + 4 <= bx + bw - 3:
+                    d.rectangle([wx, wy, wx + 4, wy + 5], fill=PALE)
+    # ground
+    d.rectangle([0, 140, 317, 148], fill=DARK)
+    # Tokyo Tower, left: orange lattice tower
+    d.polygon([(14, 140), (32, 26), (38, 26), (58, 140)], fill=ORANGE_R)
+    d.polygon([(24, 140), (34, 26), (38, 26), (48, 140)], fill=(150, 50, 20))
+    for y in (48, 70, 92, 112):
+        d.line([(16 + (140 - y) * 0.14, y), (56 - (140 - y) * 0.14, y)],
+               fill=CREAM, width=2)
+    d.rectangle([28, 26, 44, 34], fill=CREAM)
+    d.line([(36, 26), (36, 14)], fill=CREAM, width=2)
+    d.ellipse([33, 10, 39, 16], fill=RED)
+    # central bank, centre: pediment, columns, steps, flags
+    d.rectangle([88, 86, 222, 140], fill=BUILD)
+    d.polygon([(88, 86), (155, 56), (222, 86)], fill=BUILD_D)
+    d.ellipse([148, 66, 162, 80], fill=GOLD, outline=GOLD_D, width=1)
+    for cx in (100, 124, 148, 172, 196):
+        d.rectangle([cx, 92, cx + 10, 132], fill=WHITE)
+    d.rectangle([82, 132, 228, 136], fill=GREY)
+    d.rectangle([78, 136, 232, 140], fill=GREY)
+    d.rectangle([147, 116, 163, 132], fill=DARK)
+    # flags on the pediment corners
+    for fx in (96, 214):
+        d.line([(fx, 56), (fx, 40)], fill=INK, width=2)
+        d.polygon([(fx, 40), (fx + 12, 44), (fx, 48)], fill=RED)
+    # rising bar chart, right
+    for (bx, bh, c) in [(232, 26, RED), (254, 44, GOLD),
+                        (276, 62, GREEN), (296, 84, GOLD)]:
+        d.rectangle([bx, 140 - bh, bx + 16, 140], fill=c,
+                    outline=CREAM, width=1)
+    d.line([(226, 140), (312, 140)], fill=CREAM, width=2)
+    # big gold up arrow over the bars
+    _arrow(d, 236, 128, 306, 44, 5, GOLD)
+    # gold coins scattered on the ground
+    for (cx, cy, r) in [(66, 142, 5), (240, 143, 4), (312, 144, 4)]:
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GOLD,
+                  outline=GOLD_D, width=1)
+    # two suited figures on the bank steps, one arm raised
+    for (fx, c) in [(112, NAVY), (198, TEAL_D)]:
+        d.ellipse([fx - 3, 118, fx + 3, 124], fill=(200, 150, 110))
+        d.polygon([(fx - 4, 124), (fx + 4, 124), (fx + 5, 140),
+                   (fx - 5, 140)], fill=c)
+        d.line([(fx + 4, 126), (fx + 10, 118)], fill=(200, 150, 110),
+               width=2)
     return img
 
 
-def lead_sixers():
-    """Basketball night: dunking player, hoop and ball in a packed
-    arena (317x148)."""
-    img = Image.new("RGB", (317, 148), NAVY)
+def lead_gaza():
+    """Dusk street in Gaza: skyline, a damaged leaning building with
+    smoke, rubble, an ambulance, a floodlight and rescue workers
+    carrying a stretcher (317x148)."""
+    img = Image.new("RGB", (317, 148), (44, 34, 62))
     d = ImageDraw.Draw(img)
-    # arena crowd dots, top
-    for (cx, cy, c) in [(20, 12, RED), (60, 20, GOLD), (110, 10, CREAM),
-                        (160, 18, BLUE), (210, 12, GOLD), (260, 20, RED),
-                        (300, 12, CREAM), (40, 30, BLUE), (140, 28, RED),
-                        (230, 30, CREAM), (285, 32, GOLD)]:
-        d.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=c)
-    # court floor
-    d.rectangle([0, 118, 317, 148], fill=ORANGE)
-    d.line([(0, 118), (317, 118)], fill=CREAM, width=2)
-    d.ellipse([110, 118, 210, 148], outline=CREAM, width=2)
-    # hoop, right: backboard, rim, net
-    d.rectangle([262, 26, 296, 62], fill=WHITE, outline=NAVY, width=2)
-    d.rectangle([272, 36, 286, 50], fill=NAVY)
-    d.ellipse([258, 62, 290, 70], outline=RED, width=3)
-    d.line([(262, 68), (270, 92)], fill=CREAM, width=1)
-    d.line([(286, 68), (278, 92)], fill=CREAM, width=1)
-    d.line([(270, 92), (278, 92)], fill=CREAM, width=1)
-    d.line([(262, 68), (286, 68)], fill=CREAM, width=1)
-    # pole
-    d.line([(296, 62), (296, 118)], fill=GREY, width=4)
-    # dunking player, centre-left, red jersey
-    d.ellipse([120, 34, 136, 50], fill=(200, 150, 110))
-    d.polygon([(118, 50), (140, 50), (146, 82), (112, 82)], fill=RED)
-    d.polygon([(138, 52), (168, 30), (172, 36), (144, 60)], fill=(200, 150, 110))
-    d.polygon([(120, 52), (96, 66), (100, 72), (122, 60)], fill=(200, 150, 110))
-    d.polygon([(116, 82), (122, 82), (118, 112), (110, 112)], fill=NAVY)
-    d.polygon([(134, 82), (140, 82), (148, 112), (140, 112)], fill=NAVY)
-    # ball above the rim, mid-dunk
-    d.ellipse([168, 18, 190, 40], fill=(120, 60, 20), outline=INK, width=1)
-    d.line([(168, 29), (190, 29)], fill=INK, width=1)
-    d.line([(179, 18), (179, 40)], fill=INK, width=1)
-    # second player watching, left
-    d.ellipse([52, 66, 64, 78], fill=(210, 170, 130))
-    d.polygon([(50, 78), (66, 78), (70, 108), (46, 108)], fill=BLUE)
-    d.polygon([(52, 108), (56, 108), (54, 128), (48, 128)], fill=NAVY)
-    d.polygon([(60, 108), (64, 108), (66, 128), (60, 128)], fill=NAVY)
-    # loose ball on the floor
-    d.ellipse([220, 128, 236, 144], fill=(120, 60, 20), outline=INK, width=1)
-    d.line([(220, 136), (236, 136)], fill=INK, width=1)
+    # moon + stars
+    d.ellipse([272, 12, 294, 34], fill=PALE)
+    for (sx, sy, r) in [(20, 14, 2), (60, 26, 2), (110, 10, 2),
+                        (170, 20, 2), (220, 12, 2), (250, 44, 2)]:
+        _star(d, sx, sy, r, WHITE)
+    # back skyline, dark, with lit windows
+    for (bx, bw, bh) in [(0, 30, 60), (44, 24, 76), (250, 28, 66),
+                         (284, 26, 58)]:
+        d.rectangle([bx, 148 - bh, bx + bw, 148], fill=DARK)
+        for wy in (148 - bh + 10, 148 - bh + 24, 148 - bh + 38):
+            for wx in (bx + 5, bx + 14):
+                if wx + 4 <= bx + bw - 3:
+                    d.rectangle([wx, wy, wx + 4, wy + 5], fill=PALE)
+    # mid row of buildings
+    for (bx, bw, bh) in [(70, 34, 92), (116, 32, 104), (160, 30, 84)]:
+        d.rectangle([bx, 148 - bh, bx + bw, 148], fill=(24, 38, 66))
+        for wy in (148 - bh + 10, 148 - bh + 26, 148 - bh + 42,
+                   148 - bh + 58):
+            for wx in (bx + 5, bx + 15):
+                if wx + 4 <= bx + bw - 3:
+                    d.rectangle([wx, wy, wx + 4, wy + 5], fill=PALE)
+    # damaged building, leaning, broken top - mid-tone so it reads
+    # against both the dusk sky and the dark skyline
+    d.polygon([(212, 148), (216, 72), (224, 80), (232, 66), (240, 76),
+               (248, 62), (258, 148)], fill=(96, 84, 104),
+              outline=(170, 160, 175))
+    for (wx, wy) in [(220, 92), (232, 92), (244, 92), (220, 110),
+                     (232, 110), (226, 128), (240, 128)]:
+        d.rectangle([wx, wy, wx + 5, wy + 6], fill=PALE)
+    # smoke plumes rising from the damaged building
+    for (ex, ey, er) in [(224, 52, 14), (238, 36, 18), (252, 52, 13),
+                         (230, 20, 12), (246, 28, 11)]:
+        d.ellipse([ex - er, ey - er, ex + er, ey + er], fill=GREY)
+    # ground
+    d.rectangle([0, 140, 317, 148], fill=DARK)
+    # ember glow at the base of the damaged building
+    d.ellipse([210, 136, 262, 146], fill=(180, 80, 40))
+    # rubble at the base of the damaged building
+    for (rx, ry, rw) in [(200, 138, 22), (226, 140, 26), (252, 138, 20)]:
+        d.polygon([(rx, 148), (rx + rw // 2, ry), (rx + rw, 148)],
+                  fill=(90, 85, 80))
+    # ambulance, left
+    d.rectangle([20, 118, 76, 140], fill=WHITE, outline=NAVY, width=1)
+    d.polygon([(76, 122), (92, 128), (92, 140), (76, 140)], fill=WHITE,
+              outline=NAVY)
+    d.rectangle([46, 122, 50, 134], fill=RED)
+    d.rectangle([40, 126, 56, 130], fill=RED)
+    d.rectangle([46, 112, 62, 118], fill=RED)
+    d.ellipse([28, 138, 38, 148], fill=INK)
+    d.ellipse([66, 138, 76, 148], fill=INK)
+    d.ellipse([84, 138, 92, 146], fill=INK)
+    # floodlight pole + beam, right
+    d.line([(300, 84), (300, 148)], fill=GREY, width=3)
+    d.rectangle([292, 76, 308, 84], fill=GOLD)
+    d.polygon([(300, 84), (268, 148), (312, 148)], fill=(200, 190, 150))
+    # rescue workers: two carrying a stretcher, one at the rubble
+    d.line([(182, 134), (204, 134)], fill=GREY, width=2)
+    d.rectangle([184, 131, 202, 134], fill=CREAM)
+    for (fx, fy, c) in [(180, 140, ORANGE), (206, 140, BLUE),
+                        (266, 141, ORANGE)]:
+        d.ellipse([fx - 3, fy - 12, fx + 3, fy - 6], fill=WHITE)
+        d.polygon([(fx - 4, fy - 6), (fx + 4, fy - 6), (fx + 5, fy + 2),
+                   (fx - 5, fy + 2)], fill=c)
     return img
 
 
 LEAD_DRAW = {
     "storm": lead_storm,
-    "asia": lead_asia,
-    "sixers": lead_sixers,
+    "bok": lead_bok,
+    "gaza": lead_gaza,
 }
 
 
 # ------------------------------------------------------------------ small panels (156x40)
-def small_europa():
-    """Stadium bowl + floodlights + soccer ball, night (156x40)."""
-    img = Image.new("RGB", (156, 40), NAVY)
+def small_uk():
+    """Arrivals: plane over a terminal with a queue and a suitcase (156x40)."""
+    img = Image.new("RGB", (156, 40), BLUE)
     d = ImageDraw.Draw(img)
-    _star(d, 12, 8, 2, WHITE)
-    _star(d, 144, 8, 2, GOLD)
-    # floodlight pylons
-    for fx in (18, 138):
-        d.line([(fx, 6), (fx, 16)], fill=GOLD, width=2)
-        d.ellipse([fx - 4, 2, fx + 4, 10], fill=GOLD)
-    # bowl + pitch
-    d.ellipse([20, 8, 136, 44], outline=CREAM, width=2)
-    d.ellipse([38, 20, 118, 38], fill=GREEN)
-    d.ellipse([38, 20, 118, 38], outline=CREAM, width=1)
-    d.line([(78, 20), (78, 38)], fill=CREAM, width=1)
-    _ball(d, 78, 12, 7)
+    # clouds
+    for (ex, ey, er) in [(14, 8, 7), (80, 6, 6), (140, 10, 7)]:
+        d.ellipse([ex - er, ey - er, ex + er, ey + er], fill=WHITE)
+    # terminal, left, with flag
+    d.rectangle([8, 20, 42, 38], fill=BUILD)
+    d.rectangle([8, 20, 42, 24], fill=NAVY)
+    for wx in (13, 22, 31):
+        d.rectangle([wx, 27, wx + 5, 33], fill=GOLD)
+    d.line([(25, 20), (25, 10)], fill=INK, width=1)
+    d.rectangle([25, 10, 37, 15], fill=RED)
+    d.rectangle([25, 15, 37, 18], fill=WHITE)
+    # airplane, centre, pointing right
+    d.ellipse([56, 14, 104, 24], fill=WHITE, outline=NAVY)
+    d.polygon([(104, 17), (118, 19), (104, 23)], fill=WHITE, outline=NAVY)
+    d.polygon([(72, 22), (82, 34), (88, 22)], fill=WHITE, outline=NAVY)
+    d.polygon([(76, 14), (84, 4), (90, 14)], fill=WHITE, outline=NAVY)
+    d.ellipse([94, 16, 100, 22], fill=NAVY)
+    d.line([(30, 19), (56, 19)], fill=WHITE, width=2)
+    # runway
+    d.rectangle([0, 34, 156, 40], fill=GREY)
+    d.line([(0, 37), (156, 37)], fill=WHITE, width=1)
+    # suitcase + two travellers, right
+    d.rectangle([126, 28, 138, 38], fill=BROWN, outline=INK, width=1)
+    d.line([(130, 28), (134, 28)], fill=INK, width=2)
+    for (fx, c) in [(112, RED), (146, TEAL)]:
+        d.ellipse([fx - 3, 22, fx + 3, 28], fill=(200, 150, 110))
+        d.polygon([(fx - 4, 28), (fx + 4, 28), (fx + 5, 38),
+                   (fx - 5, 38)], fill=c)
     return img
 
 
-def small_nfl():
-    """American football + goalpost on green turf (156x40)."""
-    img = Image.new("RGB", (156, 40), GREEN_D)
+def small_kyiv():
+    """Kyiv under fire: towers, blast burst, smoke, fire truck (156x40)."""
+    img = Image.new("RGB", (156, 40), DARK)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 30, 156, 40], fill=GREEN)
-    # yard lines
-    for lx in (24, 56, 88, 120):
-        d.line([(lx, 0), (lx, 40)], fill=CREAM, width=1)
-    # goalpost, right
-    d.line([(138, 8), (138, 40)], fill=GOLD, width=3)
-    d.line([(128, 8), (148, 8)], fill=GOLD, width=3)
-    d.line([(128, 8), (128, 16)], fill=GOLD, width=2)
-    d.line([(148, 8), (148, 16)], fill=GOLD, width=2)
-    # football, centre, with laces
-    d.ellipse([52, 10, 104, 30], fill=(120, 60, 20), outline=INK, width=1)
-    d.line([(70, 20), (86, 20)], fill=WHITE, width=2)
-    for lx in (72, 78, 84):
-        d.line([(lx, 16), (lx, 24)], fill=WHITE, width=1)
-    return img
-
-
-def small_chess():
-    """Chessboard + black king piece (156x40)."""
-    img = Image.new("RGB", (156, 40), CREAM)
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 30, 156, 40], fill=(226, 218, 200))
-    # 4x4 board, left
-    for r in range(4):
-        for c in range(4):
-            if (r + c) % 2 == 0:
-                d.rectangle([8 + c * 8, 4 + r * 8, 16 + c * 8, 12 + r * 8],
-                            fill=NAVY)
-    # king piece, right: base, stem, crown with cross
-    d.rectangle([104, 30, 140, 36], fill=NAVY)
-    d.polygon([(110, 30), (134, 30), (128, 14), (116, 14)], fill=NAVY)
-    d.ellipse([114, 6, 130, 18], fill=NAVY)
-    d.line([(122, 0), (122, 8)], fill=NAVY, width=2)
-    d.line([(118, 4), (126, 4)], fill=NAVY, width=2)
-    # white pawn, centre
-    d.ellipse([66, 16, 78, 28], fill=WHITE, outline=NAVY, width=1)
-    d.rectangle([62, 28, 82, 32], fill=WHITE, outline=NAVY, width=1)
-    d.ellipse([69, 10, 75, 16], fill=WHITE, outline=NAVY, width=1)
+    # towers, left, with lit windows
+    for (bx, bw, bh) in [(6, 20, 24), (30, 24, 30)]:
+        d.rectangle([bx, 40 - bh, bx + bw, 40], fill=(40, 55, 80))
+        for wy in (40 - bh + 5, 40 - bh + 13, 40 - bh + 21):
+            for wx in (bx + 4, bx + 12):
+                if wx + 4 <= bx + bw - 2:
+                    d.rectangle([wx, wy, wx + 4, wy + 4], fill=GOLD)
+    # blast burst, centre-right
+    _star(d, 96, 16, 12, GOLD)
+    _star(d, 96, 16, 7, ORANGE_R)
+    d.ellipse([90, 10, 102, 22], fill=(255, 220, 120))
+    # smoke
+    for (ex, ey, er) in [(84, 6, 7), (108, 5, 8), (118, 10, 6)]:
+        d.ellipse([ex - er, ey - er, ex + er, ey + er], fill=GREY)
+    # damaged block, right
+    d.rectangle([122, 18, 150, 40], fill=(40, 55, 80))
+    d.polygon([(122, 18), (128, 12), (136, 18)], fill=(40, 55, 80))
+    for (wx, wy) in [(127, 24), (137, 24), (127, 32), (137, 32)]:
+        d.rectangle([wx, wy, wx + 4, wy + 4], fill=PALE)
+    # fire truck, bottom centre
+    d.rectangle([58, 28, 96, 38], fill=RED)
+    d.rectangle([96, 30, 106, 38], fill=RED)
+    d.line([(60, 28), (104, 20)], fill=GREY, width=2)
+    d.ellipse([64, 36, 70, 40], fill=INK)
+    d.ellipse([88, 36, 94, 40], fill=INK)
+    # firefighter figure
+    d.ellipse([112, 24, 118, 30], fill=(200, 150, 110))
+    d.polygon([(111, 30), (119, 30), (120, 40), (110, 40)], fill=ORANGE)
     return img
 
 
 def small_taipo():
-    """Three tower blocks with lit windows + candle flame (156x40)."""
+    """Three tower blocks with lit windows, candles and flowers (156x40)."""
     img = Image.new("RGB", (156, 40), DARK)
     d = ImageDraw.Draw(img)
+    _star(d, 150, 6, 2, WHITE)
+    _star(d, 60, 5, 2, GOLD)
     for (bx, bw, bh) in [(10, 24, 28), (40, 28, 34), (72, 24, 26)]:
         d.rectangle([bx, 40 - bh, bx + bw, 40], fill=(40, 55, 80))
         for wy in (40 - bh + 5, 40 - bh + 13, 40 - bh + 21):
             for wx in (bx + 4, bx + 12, bx + 18):
                 if wx + 4 <= bx + bw - 2:
                     d.rectangle([wx, wy, wx + 4, wy + 4], fill=GOLD)
-    # candle + flame, right
-    d.rectangle([124, 22, 136, 36], fill=WHITE)
-    d.polygon([(130, 8), (126, 18), (134, 18)], fill=GOLD)
-    d.ellipse([127, 14, 133, 20], fill=ORANGE_R)
+    # three candles with flames, right
+    for cx in (110, 124, 138):
+        d.rectangle([cx - 5, 24, cx + 5, 36], fill=WHITE)
+        d.polygon([(cx, 12), (cx - 4, 20), (cx + 4, 20)], fill=GOLD)
+        d.ellipse([cx - 3, 16, cx + 3, 22], fill=ORANGE_R)
+    # flowers laid at the base
+    for (fx, c) in [(104, RED), (116, GOLD), (130, WHITE), (144, RED),
+                    (152, GOLD)]:
+        d.ellipse([fx - 2, 36, fx + 2, 40], fill=c)
     return img
 
 
 def small_india():
-    """India Gate arch + saffron, white and green bands (156x40)."""
+    """India Gate, flag bands, sun, flag, wreath and mourners (156x40)."""
     img = Image.new("RGB", (156, 40), CREAM)
     d = ImageDraw.Draw(img)
     # flag bands across the top
@@ -336,33 +437,22 @@ def small_india():
     d.line([(124, 20), (124, 40)], fill=INK, width=2)
     d.rectangle([124, 20, 146, 28], fill=(255, 153, 51))
     d.rectangle([124, 28, 146, 36], fill=(19, 136, 8))
+    # wreath at the gate + marigolds
+    d.ellipse([104, 26, 116, 38], outline=GREEN, width=2)
+    for (mx, my) in [(108, 30), (112, 34), (108, 36)]:
+        d.ellipse([mx - 1, my - 1, mx + 1, my + 1], fill=RED)
+    for (mx, my) in [(34, 38), (52, 38), (118, 38), (126, 38)]:
+        d.ellipse([mx - 1, my - 1, mx + 1, my + 1], fill=(255, 153, 51))
+    # two mourners
+    for (fx, c) in [(42, NAVY), (150, TEAL_D)]:
+        d.ellipse([fx - 3, 24, fx + 3, 30], fill=(200, 150, 110))
+        d.polygon([(fx - 4, 30), (fx + 4, 30), (fx + 5, 40),
+                   (fx - 5, 40)], fill=c)
     return img
 
 
-def small_cricket():
-    """Stumps + red ball + bat on green (156x40)."""
-    img = Image.new("RGB", (156, 40), GREEN)
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 30, 156, 40], fill=GREEN_D)
-    # stumps, centre-left
-    for sx in (44, 52, 60):
-        d.line([(sx, 10), (sx, 32)], fill=GOLD, width=3)
-    d.line([(44, 10), (62, 10)], fill=GOLD, width=2)
-    # bat, leaning right
-    d.polygon([(92, 4), (100, 6), (88, 34), (80, 32)], fill=CREAM,
-              outline=INK)
-    d.line([(96, 5), (102, 2)], fill=BROWN, width=3)
-    # red ball, right
-    d.ellipse([120, 12, 136, 28], fill=RED, outline=INK, width=1)
-    d.arc([122, 14, 134, 26], start=200, end=340, fill=WHITE, width=1)
-    # crease lines
-    d.line([(36, 32), (70, 32)], fill=WHITE, width=1)
-    d.line([(20, 36), (140, 36)], fill=WHITE, width=1)
-    return img
-
-
-def small_bok():
-    """Gauge dial pointing up-right + small bank building (156x40)."""
+def small_boj():
+    """BoJ: bank, rate gauge, gold coin and rising bars (156x40)."""
     img = Image.new("RGB", (156, 40), CREAM)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 30, 156, 40], fill=(226, 218, 200))
@@ -382,115 +472,237 @@ def small_bok():
     d.polygon([(8, 20), (19, 12), (30, 20)], fill=NAVY)
     for wx in (13, 21):
         d.rectangle([wx, 26, wx + 4, 32], fill=GOLD)
+    # gold coin + rising bars, right
+    d.ellipse([118, 6, 138, 26], fill=GOLD, outline=GOLD_D, width=2)
+    d.ellipse([123, 11, 133, 21], fill=GOLD_D)
+    for (bx, bh) in [(142, 10), (148, 16)]:
+        d.rectangle([bx, 36 - bh, bx + 5, 36], fill=NAVY)
     return img
 
 
-def small_travel():
-    """Airplane + clouds + suitcase tag (156x40)."""
-    img = Image.new("RGB", (156, 40), BLUE)
-    d = ImageDraw.Draw(img)
-    # clouds
-    for (ex, ey, er) in [(20, 30, 10), (130, 8, 9), (140, 32, 10)]:
-        d.ellipse([ex - er, ey - er, ex + er, ey + er], fill=WHITE)
-    # airplane, centre, pointing right
-    d.ellipse([48, 14, 108, 26], fill=WHITE, outline=NAVY)
-    d.polygon([(108, 18), (124, 20), (108, 24)], fill=WHITE, outline=NAVY)
-    d.polygon([(66, 24), (78, 38), (86, 24)], fill=WHITE, outline=NAVY)
-    d.polygon([(70, 14), (80, 2), (88, 14)], fill=WHITE, outline=NAVY)
-    d.ellipse([96, 17, 102, 23], fill=NAVY)
-    # contrail
-    d.line([(20, 20), (48, 20)], fill=WHITE, width=2)
-    return img
-
-
-def small_tides():
-    """Big wave + tide gauge pole + moon (156x40)."""
+def small_europe():
+    """Trading floor: board with rising bars, screens, traders (156x40)."""
     img = Image.new("RGB", (156, 40), NAVY)
     d = ImageDraw.Draw(img)
-    # moon
-    d.ellipse([126, 4, 142, 20], fill=GOLD)
-    d.ellipse([132, 2, 144, 18], fill=NAVY)
-    # wave
-    d.arc([8, 6, 88, 46], start=180, end=360, fill=WHITE, width=3)
-    d.arc([20, 16, 76, 44], start=180, end=360, fill=(170, 200, 230),
-          width=2)
-    d.rectangle([0, 34, 156, 40], fill=SEA)
-    # tide gauge pole, right
-    d.line([(108, 4), (108, 40)], fill=CREAM, width=3)
-    for gy in (10, 18, 26, 34):
-        d.line([(104, gy), (112, gy)], fill=CREAM, width=2)
-    d.rectangle([104, 12, 112, 18], fill=RED)
-    # small house on the shore, left
-    d.rectangle([10, 28, 30, 36], fill=CREAM)
-    d.polygon([(10, 28), (20, 20), (30, 28)], fill=RED)
+    # board, left, with rising bars
+    d.rectangle([8, 8, 84, 36], fill=WHITE, outline=CREAM, width=1)
+    for (bx, bh, c) in [(14, 8, RED), (28, 13, GOLD), (42, 11, BLUE),
+                        (56, 19, GREEN), (70, 24, GREEN)]:
+        d.rectangle([bx, 34 - bh, bx + 10, 34], fill=c)
+    d.line([(12, 34), (80, 34)], fill=INK, width=1)
+    _arrow(d, 14, 30, 78, 10, 2, RED)
+    # screens, right top
+    for (sx, c) in [(92, TEAL), (118, BLUE)]:
+        d.rectangle([sx, 8, sx + 22, 18], fill=c, outline=CREAM, width=1)
+        d.line([(sx + 3, 13), (sx + 19, 13)], fill=WHITE, width=1)
+    # three traders, right bottom, one arm raised
+    for (fx, c) in [(98, WHITE), (120, GOLD), (142, RED)]:
+        d.ellipse([fx - 3, 22, fx + 3, 28], fill=(200, 150, 110))
+        d.polygon([(fx - 4, 28), (fx + 4, 28), (fx + 5, 38),
+                   (fx - 5, 38)], fill=c)
+        d.line([(fx + 4, 30), (fx + 9, 24)], fill=(200, 150, 110), width=2)
+    # ticker line along the bottom
+    d.line([(0, 38), (156, 38)], fill=GOLD, width=1)
+    return img
+
+
+def small_sixers():
+    """Basketball: dunking player, hoop, crowd, referee (156x40)."""
+    img = Image.new("RGB", (156, 40), NAVY)
+    d = ImageDraw.Draw(img)
+    # crowd dots, top right (left half sits under the banner) + low row
+    for (cx, cy, c) in [(84, 8, GOLD), (102, 8, RED), (120, 8, CREAM),
+                        (138, 8, GOLD),
+                        (24, 24, BLUE), (40, 24, RED), (56, 24, CREAM),
+                        (108, 24, GOLD), (124, 24, CREAM), (140, 24, RED)]:
+        d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=c)
+    # court floor
+    d.rectangle([0, 30, 156, 40], fill=ORANGE)
+    d.line([(0, 30), (156, 30)], fill=CREAM, width=1)
+    # hoop, right
+    d.rectangle([132, 16, 150, 30], fill=WHITE, outline=NAVY, width=1)
+    d.ellipse([130, 30, 144, 34], outline=RED, width=2)
+    d.line([(150, 30), (150, 40)], fill=GREY, width=3)
+    # dunking player, centre
+    d.ellipse([70, 12, 78, 20], fill=(200, 150, 110))
+    d.polygon([(68, 20), (80, 20), (82, 30), (66, 30)], fill=RED)
+    d.polygon([(78, 21), (94, 10), (97, 13), (82, 24)], fill=(200, 150, 110))
+    d.polygon([(68, 30), (72, 30), (70, 40), (66, 40)], fill=NAVY)
+    d.polygon([(76, 30), (80, 30), (84, 40), (80, 40)], fill=NAVY)
+    # ball above the rim, mid-dunk
+    d.ellipse([94, 6, 106, 18], fill=(120, 60, 20), outline=INK, width=1)
+    d.line([(94, 12), (106, 12)], fill=INK, width=1)
+    # second player watching, left
+    d.ellipse([28, 20, 34, 26], fill=(210, 170, 130))
+    d.polygon([(27, 26), (35, 26), (37, 36), (25, 36)], fill=BLUE)
+    d.polygon([(28, 36), (31, 36), (30, 40), (27, 40)], fill=NAVY)
+    # referee, far left
+    d.ellipse([10, 20, 15, 25], fill=(200, 150, 110))
+    d.polygon([(9, 25), (16, 25), (17, 34), (8, 34)], fill=WHITE)
+    return img
+
+
+def small_rams():
+    """American football: goalpost, ball, runner, tackler (156x40)."""
+    img = Image.new("RGB", (156, 40), GREEN_D)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 30, 156, 40], fill=GREEN)
+    # yard lines
+    for lx in (24, 56, 88, 120):
+        d.line([(lx, 0), (lx, 40)], fill=CREAM, width=1)
+    # floodlight, top left
+    d.line([(12, 6), (12, 14)], fill=GOLD, width=2)
+    d.ellipse([8, 2, 16, 10], fill=GOLD)
+    # goalpost, right
+    d.line([(138, 8), (138, 40)], fill=GOLD, width=3)
+    d.line([(128, 8), (148, 8)], fill=GOLD, width=3)
+    d.line([(128, 8), (128, 16)], fill=GOLD, width=2)
+    d.line([(148, 8), (148, 16)], fill=GOLD, width=2)
+    # football, centre, with laces
+    d.ellipse([52, 10, 104, 30], fill=(120, 60, 20), outline=INK, width=1)
+    d.line([(70, 20), (86, 20)], fill=WHITE, width=2)
+    for lx in (72, 78, 84):
+        d.line([(lx, 16), (lx, 24)], fill=WHITE, width=1)
+    # runner with the ball, left
+    d.ellipse([30, 14, 38, 22], fill=(200, 150, 110))
+    d.polygon([(28, 22), (40, 22), (42, 32), (26, 32)], fill=BLUE)
+    d.polygon([(30, 32), (34, 32), (32, 40), (28, 40)], fill=NAVY)
+    d.polygon([(36, 32), (40, 32), (42, 40), (38, 40)], fill=NAVY)
+    d.ellipse([40, 18, 48, 26], fill=(120, 60, 20), outline=INK, width=1)
+    # tackler, right of the ball
+    d.ellipse([112, 16, 120, 24], fill=(210, 170, 130))
+    d.polygon([(110, 24), (122, 24), (124, 34), (108, 34)], fill=GREEN)
+    d.polygon([(112, 34), (116, 34), (114, 40), (110, 40)], fill=NAVY)
+    return img
+
+
+def small_acl():
+    """Stadium bowl, floodlights, crowd, two teams, ball (156x40)."""
+    img = Image.new("RGB", (156, 40), NAVY)
+    d = ImageDraw.Draw(img)
+    _star(d, 12, 8, 2, WHITE)
+    _star(d, 144, 8, 2, GOLD)
+    # floodlight pylons
+    for fx in (18, 138):
+        d.line([(fx, 6), (fx, 16)], fill=GOLD, width=2)
+        d.ellipse([fx - 4, 2, fx + 4, 10], fill=GOLD)
+    # crowd dots along the bowl rim
+    for (cx, cy) in [(34, 14), (52, 14), (70, 14), (88, 14), (106, 14),
+                     (124, 14)]:
+        d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=CREAM)
+    # bowl + pitch
+    d.ellipse([20, 8, 136, 44], outline=CREAM, width=2)
+    d.ellipse([38, 20, 118, 38], fill=GREEN)
+    d.ellipse([38, 20, 118, 38], outline=CREAM, width=1)
+    d.line([(78, 20), (78, 38)], fill=CREAM, width=1)
+    # four players, two kits
+    for (px, py, c) in [(56, 26, WHITE), (70, 30, RED), (92, 26, RED),
+                        (104, 30, WHITE)]:
+        d.ellipse([px - 2, py - 6, px + 2, py - 2], fill=(200, 150, 110))
+        d.polygon([(px - 3, py - 2), (px + 3, py - 2), (px + 4, py + 6),
+                   (px - 4, py + 6)], fill=c)
+    _ball(d, 78, 14, 6)
     return img
 
 
 def small_u17():
-    """Gold trophy + soccer ball on green (156x40)."""
+    """Gold trophy, two balls, Belgium and Mali flags, confetti (156x40)."""
     img = Image.new("RGB", (156, 40), GREEN_D)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 30, 156, 40], fill=GREEN)
+    # Belgium flag, left (black-yellow-red vertical) on a pole
+    d.line([(8, 16), (8, 38)], fill=CREAM, width=1)
+    for (fx, c) in [(8, INK), (14, GOLD), (20, RED)]:
+        d.rectangle([fx, 16, fx + 6, 28], fill=c)
+    # Mali flag, right (green-yellow-red vertical) on a pole
+    d.line([(150, 16), (150, 38)], fill=CREAM, width=1)
+    for (fx, c) in [(132, GREEN), (138, GOLD), (144, RED)]:
+        d.rectangle([fx, 16, fx + 6, 28], fill=c)
     # trophy, centre
     d.polygon([(66, 6), (90, 6), (88, 20), (78, 26), (68, 20)], fill=GOLD)
     d.arc([58, 6, 70, 18], start=90, end=270, fill=GOLD, width=3)
     d.arc([86, 6, 98, 18], start=270, end=90, fill=GOLD, width=3)
     d.line([(78, 26), (78, 32)], fill=GOLD, width=4)
     d.rectangle([68, 32, 88, 36], fill=GOLD)
-    # ball, left
-    _ball(d, 34, 22, 10)
-    # ball, right
-    _ball(d, 124, 22, 10)
+    # balls, left and right of the trophy
+    _ball(d, 40, 24, 9)
+    _ball(d, 118, 24, 9)
+    # confetti dots
+    for (cx, cy, c) in [(120, 8, GOLD), (128, 12, WHITE), (56, 36, GOLD),
+                        (100, 36, RED), (30, 36, WHITE), (126, 36, GOLD)]:
+        d.ellipse([cx - 1, cy - 1, cx + 1, cy + 1], fill=c)
     return img
 
 
-def small_afc():
-    """Floodlight tower + ball + pitch line (156x40)."""
+def small_bogor():
+    """Flooded mine: shaft in a hill, rescuers, stretcher, water (156x40)."""
+    img = Image.new("RGB", (156, 40), (60, 45, 30))
+    d = ImageDraw.Draw(img)
+    # hill + mine shaft, centre
+    d.polygon([(40, 40), (62, 8), (96, 8), (118, 40)], fill=(40, 30, 20))
+    d.ellipse([66, 16, 92, 40], fill=INK)
+    d.rectangle([62, 16, 68, 40], fill=BROWN)
+    d.rectangle([90, 16, 96, 40], fill=BROWN)
+    d.rectangle([60, 12, 98, 17], fill=BROWN)
+    # searchlight beam, right
+    d.line([(146, 6), (146, 18)], fill=GREY, width=2)
+    d.ellipse([142, 2, 150, 10], fill=GOLD)
+    d.polygon([(146, 10), (118, 36), (136, 36)], fill=(255, 240, 190))
+    # rescuers with white helmets, left and right
+    for (fx, c) in [(20, ORANGE), (34, BLUE), (128, ORANGE)]:
+        d.ellipse([fx - 3, 20, fx + 3, 26], fill=WHITE)
+        d.polygon([(fx - 4, 26), (fx + 4, 26), (fx + 5, 38),
+                   (fx - 5, 38)], fill=c)
+    # stretcher between the left pair
+    d.line([(16, 32), (38, 32)], fill=GREY, width=2)
+    d.rectangle([18, 29, 36, 32], fill=CREAM)
+    # flood water along the bottom
+    d.rectangle([0, 36, 156, 40], fill=BLUE)
+    d.line([(0, 37), (156, 37)], fill=WHITE, width=1)
+    return img
+
+
+def small_germany():
+    """Synagogue, police van, barrier and officers (156x40)."""
     img = Image.new("RGB", (156, 40), NAVY)
     d = ImageDraw.Draw(img)
-    _star(d, 12, 8, 2, WHITE)
-    # floodlight tower, left
-    d.line([(24, 10), (24, 40)], fill=GREY, width=3)
-    d.rectangle([14, 4, 34, 12], fill=GOLD)
-    for (lx, ly) in [(17, 7), (24, 7), (31, 7)]:
-        d.ellipse([lx - 2, ly - 2, lx + 2, ly + 2], fill=WHITE)
-    # light beams
-    d.polygon([(24, 12), (70, 36), (90, 36)], fill=(255, 240, 190))
-    # pitch + ball, right
-    d.rectangle([0, 34, 156, 40], fill=GREEN)
-    d.line([(0, 34), (156, 34)], fill=WHITE, width=1)
-    _ball(d, 118, 24, 9)
-    return img
-
-
-def small_boj():
-    """Gold coin + red up arrow on cream (156x40)."""
-    img = Image.new("RGB", (156, 40), CREAM)
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 30, 156, 40], fill=(226, 218, 200))
-    # gold coin, left-centre
-    d.ellipse([16, 8, 44, 36], fill=GOLD, outline=GOLD_D, width=2)
-    d.ellipse([22, 14, 38, 30], fill=GOLD_D)
-    d.ellipse([26, 18, 34, 26], fill=GOLD)
-    # red up arrow, right
-    _arrow(d, 62, 34, 132, 8, 5, RED)
-    # small rising bars behind the arrow
-    for (bx, bh) in [(66, 8), (80, 14), (94, 20)]:
-        d.rectangle([bx, 36 - bh, bx + 8, 36], fill=NAVY)
+    _star(d, 148, 6, 2, WHITE)
+    # synagogue, left: dome + Star of David
+    d.rectangle([10, 20, 54, 40], fill=BUILD)
+    d.ellipse([22, 8, 42, 22], fill=GOLD_D)
+    d.rectangle([10, 20, 54, 24], fill=GOLD_D)
+    d.polygon([(32, 26), (26, 36), (38, 36)], outline=GOLD, width=1)
+    d.polygon([(32, 36), (26, 26), (38, 26)], outline=GOLD, width=1)
+    # police van, centre-right
+    d.rectangle([66, 22, 118, 36], fill=WHITE, outline=NAVY, width=1)
+    d.rectangle([66, 30, 118, 34], fill=BLUE)
+    d.rectangle([108, 24, 118, 30], fill=BLUE)
+    d.rectangle([80, 18, 96, 22], fill=RED)
+    d.rectangle([98, 18, 104, 22], fill=BLUE)
+    d.ellipse([74, 34, 82, 40], fill=INK)
+    d.ellipse([104, 34, 112, 40], fill=INK)
+    # barrier, centre
+    d.rectangle([58, 32, 64, 38], fill=GOLD)
+    d.rectangle([58, 32, 64, 35], fill=RED)
+    # two officers, right
+    for (fx, c) in [(128, NAVY), (144, TEAL_D)]:
+        d.ellipse([fx - 3, 20, fx + 3, 26], fill=WHITE)
+        d.polygon([(fx - 4, 26), (fx + 4, 26), (fx + 5, 38),
+                   (fx - 5, 38)], fill=c)
     return img
 
 
 SMALL_DRAW = {
-    "europa": small_europa,
-    "nfl": small_nfl,
-    "chess": small_chess,
+    "uk": small_uk,
+    "kyiv": small_kyiv,
     "taipo": small_taipo,
     "india": small_india,
-    "cricket": small_cricket,
-    "bok": small_bok,
-    "travel": small_travel,
-    "tides": small_tides,
-    "u17": small_u17,
-    "afc": small_afc,
     "boj": small_boj,
+    "europe": small_europe,
+    "sixers": small_sixers,
+    "rams": small_rams,
+    "acl": small_acl,
+    "u17": small_u17,
+    "bogor": small_bogor,
+    "germany": small_germany,
 }
